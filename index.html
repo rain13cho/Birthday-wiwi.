@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Wiwi ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    flex-direction: column;
+    background-color: #4c0805; /* solid dark red */
+  }
+
+  button {
+    padding: 18px 36px;
+    font-size: 1.5em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.3);
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.3);
+  }
+
+  #birthdayText {
+    font-size: 2.8em;
+    display: none;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #fff;
+    text-shadow: 0 0 15px #fff, 0 0 25px #fff;
+    animation: fadeInText 1s ease forwards, floatText 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes fadeInText {
+    from {opacity:0; transform: scale(0.9);}
+    to {opacity:1; transform: scale(1);}
+  }
+
+  @keyframes floatText {
+    0% { transform: translateY(0);}
+    50% { transform: translateY(-6px);}
+    100% { transform: translateY(0);}
+  }
+
+  #messageContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-size: 1.6em;
+    text-align: center;
+    max-width: 90%;
+    min-height: 140px;
+    color: #fff;
+    text-shadow: 0 0 8px #fff, 0 0 12px #fff;
+  }
+
+  .letter {
+    display: inline-block;
+    animation: letterFloat 3s ease-in-out infinite alternate;
+  }
+
+  @keyframes letterFloat {
+    0% { transform: translateY(0);}
+    50% { transform: translateY(-6px);}
+    100% { transform: translateY(0);}
+  }
+
+  .floating {
+    position: absolute;
+    font-size: 18px;
+    pointer-events: none;
+    animation: floatAnim linear infinite;
+    opacity: 0.6;
+  }
+
+  @keyframes floatAnim {
+    0% { transform: translateY(0) rotate(0deg); opacity:0;}
+    10% { opacity:0.6;}
+    100% { transform: translateY(-110vh) rotate(360deg); opacity:0;}
+  }
+</style>
+</head>
+<body>
+
+<button id="startBtn">Click Me</button>
+<div id="birthdayText">HAPPY BIRTHDAY WIWI ❤️</div>
+<div id="messageContainer"></div>
+
+<iframe id="music" width="0" height="0" 
+src="https://www.youtube.com/embed/uks5ZvmHqes?enablejsapi=1&loop=1&playlist=uks5ZvmHqes" 
+frameborder="0" allow="autoplay" allowfullscreen></iframe>
+
+<script>
+const startBtn = document.getElementById('startBtn');
+const birthdayText = document.getElementById('birthdayText');
+const messageContainer = document.getElementById('messageContainer');
+const music = document.getElementById('music');
+
+const messages = [
+  "Happy Birthday My BBG 🎉",
+  "I hope today treats you with kindness and peace because YOU DESERVE IT",
+  "Congrats on OFFICIALLY having unc status now😭",
+  "nahh dw even granny status and ill still love u",
+  "You’re genuinely SO fun to be around, and I’m sooo glad to have met you.",
+  "yes, i made u this dont ask me how",
+  "— from the coolest person you met on Evade 💗"
+];
+
+function createFloatingIcon(iconType){
+  const el = document.createElement('div');
+  el.classList.add('floating');
+  el.style.left = Math.random()*100 + 'vw';
+  el.style.animationDuration = (12 + Math.random()*5)+'s';
+  el.style.fontSize = (14 + Math.random()*10)+'px';
+  el.innerText = (iconType === '❤️') ? '❤️' : '😺';
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),18000);
+}
+
+function startFloating(){
+  setInterval(()=>{
+    createFloatingIcon('❤️');
+    createFloatingIcon('cat');
+  },1000);
+}
+
+// NEW showMessages with spacing & fade
+function showMessages(arr, index=0){
+  if(index >= arr.length) return;
+  
+  messageContainer.innerHTML = ''; // clear previous
+  
+  const text = arr[index];
+  const p = document.createElement('p');
+  p.style.margin = '15px 0'; // vertical spacing
+  p.style.opacity = 0;
+  p.style.transition = 'opacity 0.5s';
+  p.innerText = text;
+  
+  messageContainer.appendChild(p);
+  
+  // fade in
+  setTimeout(()=>{ p.style.opacity = 1; }, 50);
+  
+  // fade out before next message
+  setTimeout(()=>{
+    p.style.opacity = 0;
+    setTimeout(()=> showMessages(arr, index+1), 600);
+  }, 3000);
+}
+
+startBtn.addEventListener('click',()=>{
+  startBtn.style.transition='opacity 0.8s';
+  startBtn.style.opacity=0;
+  setTimeout(()=>startBtn.style.display='none',800);
+
+  startFloating();
+  birthdayText.style.display='block';
+  birthdayText.style.color = '#fff';
+
+  music.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}','*');
+
+  setTimeout(()=>{
+    const nextBtn = document.createElement('button');
+    nextBtn.innerText='Click Me';
+    nextBtn.style.marginTop='20px';
+    document.body.appendChild(nextBtn);
+    nextBtn.addEventListener('click',()=>{
+      nextBtn.style.display='none';
+      showMessages(messages);
+    });
+  },2000);
+});
+</script>
+</body>
+</html>
